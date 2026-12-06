@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Việt Nam - Ngày Hội Văn Hóa</title>
+  <link rel="stylesheet" href="static/css/style.css" />
+  <script src="static/js/main.js" defer></script>
+  <script src="static/js/layout.js" defer></script>
+</head>
+
+<body>
+  <header></header>
+  <section class="page-banner">
+    <h1>KHÔNG GIAN VĂN HÓA TRUYỀN THỐNG VIỆT NAM</h1>
+  </section>
+  <main class="container-wide">
+    <div class="tab-menu">
+      <button class="tab-btn active" onclick="select('cuisine', this)">1. Ẩm thực</button>
+      <button class="tab-btn" onclick="select('tourism', this)">2. Du lịch</button>
+      <button class="tab-btn" onclick="select('culture', this)">3. Lịch sử và Văn hóa</button>
+    </div>
+    <section id="cuisine" class="section-card tab-box active">
+      <div class="category-header">
+        <span class="category-tag">Việt Nam - Ẩm thực</span>
+        <h2 class="section-title">Tinh Hoa Ẩm Thực Việt Nam</h2>
+      </div>
+      <div class="detail-list">
+        <a href="explore?item=pho" class="detail-item clickable-item">
+          <img src="media/vietnam/pho.jpg" alt="Phở Việt Nam" />
+          <div class="detail-content">
+            <h3>1. Phở Truyền Thống</h3>
+            <p>Đại diện tinh hoa ẩm thực Việt Nam với nước dùng xương ninh trong vắt, thơm lừng hương thảo mộc và bánh
+              phở mềm dai.</p>
+            <p class="activity-highlight">Ấn vào để xem Nguồn gốc, Hương vị & Cách nấu Phở →</p>
+          </div>
+        </a>
+        <a href="explore?item=banh_chung" class="detail-item clickable-item">
+          <img src="media/vietnam/banhchung.jpg" alt="Bánh Chưng" />
+          <div class="detail-content">
+            <h3>2. Bánh Chưng</h3>
+            <p>Món bánh cổ truyền tượng trưng cho mặt đất từ thời Vua Hùng, gói trọn vị dẻo thơm của gạo nếp, đậu xanh,
+              thịt mỡ trong lá dong xanh.</p>
+            <p class="activity-highlight">Ấn vào để xem Nguồn gốc, Hương vị & Cách gói Bánh Chưng →</p>
+          </div>
+        </a>
+        <a href="explore?item=banh_mi" class="detail-item clickable-item">
+          <img src="media/vietnam/banhmi.jpg" alt="Bánh mì Việt Nam" />
+          <div class="detail-content">
+            <h3>3. Bánh Mì Việt Nam</h3>
+            <p>Món ăn đường phố nổi tiếng toàn cầu với vỏ bánh nướng giòn rụm kẹp nhân pate, thịt nguội, đồ chua và rau
+              thơm đậm đà.</p>
+            <p class="activity-highlight">Ấn vào để xem Nguồn gốc, Hương vị & Cách làm Bánh mì →</p>
+          </div>
+        </a>
+      </div>
+    </section>
+    <section id="tourism" class="section-card tab-box">
+      <div class="category-header">
+        <span class="category-tag">Việt Nam - Du lịch</span>
+        <h2 class="section-title">Danh Lam Thắng Cảnh Du Lịch Việt Nam</h2>
+      </div>
+      <div class="detail-list">
+        <a href="explore?item=vinh_ha_long" class="detail-item clickable-item">
+          <img src="media/vietnam/vietnam.jpg" alt="Vịnh Hạ Long" />
+          <div class="detail-content">
+            <h3>1. Vịnh Hạ Long</h3>
+            <p>Di sản thiên nhiên thế giới tại Quảng Ninh với gần 2.000 hòn đảo đá vôi kỳ vĩ trên mặt biển xanh ngọc
+              bích.</p>
+            <p class="activity-highlight">Ấn vào để xem Vị trí, Cảnh sắc & Trải nghiệm Vịnh Hạ Long →</p>
+          </div>
+        </a>
+        <a href="explore?item=pho_co_hoi_an" class="detail-item clickable-item">
+          <img src="media/vietnam/hoian.jpg" alt="Phố cổ Hội An" />
+          <div class="detail-content">
+            <h3>2. Phố Cổ Hội An</h3>
+            <p>Thương cảng cổ kính bên bờ sông Hoài nổi bật với những dãy nhà tường vàng, mái ngói rêu phong và phố đèn
+              lồng rực rỡ.</p>
+            <p class="activity-highlight">Ấn vào để xem Lịch sử hình thành, Kiến trúc & Trải nghiệm Hội An →</p>
+          </div>
+        </a>
+        <a href="explore?item=hang_son_doong" class="detail-item clickable-item">
+          <img src="media/vietnam/sondoong.jpg" alt="Hang Sơn Đoòng" />
+          <div class="detail-content">
+            <h3>3. Hang Sơn Đoòng</h3>
+            <p>Hang động tự nhiên lớn nhất thế giới tại Quảng Bình sở hữu hệ sinh thái rừng nguyên sinh và sông ngầm độc
+              đáo ngay trong lòng đất.</p>
+            <p class="activity-highlight">Ấn vào để xem Quá trình phát hiện, Kỳ quan & Thám hiểm Sơn Đoòng →</p>
+          </div>
+        </a>
+      </div>
+    </section>
+    <section id="culture" class="section-card tab-box">
+      <div class="category-header">
+        <span class="category-tag">Việt Nam - Lịch sử & Văn hóa</span>
+        <h2 class="section-title">Lịch Sử Và Văn Hóa Truyền Thống Việt Nam</h2>
+      </div>
+      <div class="detail-list">
+        <a href="explore?item=lich_su_giu_nuoc" class="detail-item clickable-item">
+          <img src="media/vietnam/lsvn.jpg" alt="Lịch sử giữ nước" />
+          <div class="detail-content">
+            <h3>1. Lịch Sử Giữ Nước Của Dân Tộc</h3>
+            <p>Trang sử hào hùng suốt hơn 4.000 năm từ chiến thắng Bạch Đằng, Chi Lăng, Đống Đa đến Điện Biên Phủ và Đại
+              thắng mùa Xuân 1975.</p>
+            <p class="activity-highlight">Ấn vào để xem Các mốc son lịch sử & Truyền thống yêu nước →</p>
+          </div>
+        </a>
+        <a href="explore?item=nhac_dan_ca" class="detail-item clickable-item">
+          <img src="media/vietnam/danca.jpg" alt="Nhạc Dân ca Việt Nam" />
+          <div class="detail-content">
+            <h3>2. Nhạc Dân Ca Việt Nam</h3>
+            <p>Kho tàng làn điệu dân ca Quan họ Bắc Ninh, Hát Xoan, Ví Giặm Nghệ Tĩnh và Đờn ca tài tử Nam Bộ thấm đượm
+              tình quê hương.</p>
+            <p class="activity-highlight">Ấn vào để xem Nguồn gốc, Các làn điệu tiêu biểu & Giá trị di sản →</p>
+          </div>
+        </a>
+        <a href="explore?item=tho_ca_cach_mang" class="detail-item clickable-item">
+          <img src="media/vietnam/tho.jpg" alt="Thơ ca Cách Mạng" />
+          <div class="detail-content">
+            <h3>3. Thơ Ca Cách Mạng Việt Nam</h3>
+            <p>Dòng văn học hào sảng đồng hành cùng dân tộc trong hai cuộc kháng chiến với những vần thơ bất hủ của Hồ
+              Chí Minh, Tố Hữu, Chính Hữu, Phạm Tiến Duật.
+            </p>
+            <p class="activity-highlight">Ấn vào để xem Bối cảnh ra đời, Tác phẩm tiêu biểu & Ý nghĩa →</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+  <footer></footer>
+</body>
+
+</html>

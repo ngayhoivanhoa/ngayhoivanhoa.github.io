@@ -28,6 +28,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 40.075px;
 }
 
 body {
@@ -48,7 +49,8 @@ iframe {
 }
 
 /* Thanh điều hướng các site */
-.main-header {
+header {
+  min-height: 68.5px;
   background-color: var(--primary-color);
   color: var(--white);
   display: flex;
@@ -100,7 +102,7 @@ iframe {
   background-color: var(--primary-color);
   background-image:
     linear-gradient(rgba(139, 30, 36, 0.8), rgba(45, 20, 22, 0.88)),
-    url("banner.jpg");
+    url("/media/banner.jpg");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -186,7 +188,6 @@ iframe {
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
   border-top: 5px solid var(--primary-color);
   margin-bottom: 30px;
-  scroll-margin-top: 85px;
 }
 
 .category-header {
@@ -593,10 +594,16 @@ iframe {
 .media-box video,
 .media-box iframe {
   width: 100%;
-  height: 260px;
+  aspect-ratio: 16 / 9;
+  height: auto;
   border-radius: 8px;
   border: none;
-  background-color: #000000;
+  background-color: #000;
+}
+
+.media-box video {
+  object-fit: cover;
+  object-position: center;
 }
 
 .media-box audio {
@@ -779,8 +786,8 @@ input[type="checkbox"] {
   opacity: 0.92;
 }
 
-/* Chân trang */
-.main-footer {
+footer {
+  min-height: 106.188px;
   background-color: #2b1d1e;
   color: #e0d6d6;
   text-align: center;
@@ -789,18 +796,18 @@ input[type="checkbox"] {
   font-size: 14px;
 }
 
-.main-footer p {
+footer p {
   margin-bottom: 6px;
 }
 
-.main-footer a {
+footer a {
   color: var(--accent-color);
   text-decoration: none;
   margin: 0 6px;
   display: inline-block;
 }
 
-.main-footer a:hover {
+footer a:hover {
   text-decoration: underline;
 }
 
@@ -826,7 +833,7 @@ input[type="checkbox"] {
 }
 
 @media (max-width: 640px) {
-  .main-header {
+  header {
     flex-direction: column;
     text-align: center;
     padding: 12px 14px;
