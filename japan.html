@@ -5,8 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nhật Bản - Ngày Hội Văn Hóa</title>
-  <link rel="stylesheet" href="static/css/style.css" />
-  <script src="static/js/main.js" defer></script>
+  <link rel="stylesheet" href="static/css/shared.css" />
+  <link rel="stylesheet" href="static/css/countries.css" />
+  <script src="static/js/tabs.js" defer></script>
   <script src="static/js/layout.js" defer></script>
 </head>
 
@@ -17,9 +18,9 @@
   </section>
   <main class="container-wide">
     <div class="tab-menu">
-      <button class="tab-btn active" onclick="select('cuisine', this)">1. Ẩm thực</button>
-      <button class="tab-btn" onclick="select('tourism', this)">2. Du lịch</button>
-      <button class="tab-btn" onclick="select('culture', this)">3. Lịch sử và Văn hóa</button>
+      <button class="tab-btn active" data-tab="cuisine">1. Ẩm thực</button>
+      <button class="tab-btn" data-tab="tourism">2. Du lịch</button>
+      <button class="tab-btn" data-tab="culture">3. Lịch sử và Văn hóa</button>
     </div>
     <section id="cuisine" class="section-card tab-box active">
       <div class="category-header">
@@ -31,7 +32,7 @@
           <img src="media/japan/sushi.jpg" alt="Sushi Nhật Bản" />
           <div class="detail-content">
             <h3>1. Sushi Truyền Thống</h3>
-            <p>Biểu tượng ẩm thực Nhật Bản kết hợp giữa cơm trộn giấm Shari dẻo thơm và các lát hải sản tươi sống Neta
+            <p>Món cơm trộn giấm kết hợp với hải sản tươi hoặc trứng, rau củ
               được tuyển chọn kỹ lưỡng.</p>
             <p class="activity-highlight">Ấn vào để xem Nguồn gốc, Hương vị & Nghệ thuật nắm Sushi →</p>
           </div>
@@ -101,7 +102,7 @@
           <img src="media/japan/heian.jpg" alt="Lịch sử thời kì Heian" />
           <div class="detail-content">
             <h3>1. Lịch Sử Thời Kì Heian (Bình An)</h3>
-            <p>Thời kỳ hoàng kim của văn hóa quý tộc cung đình Nhật Bản (794 - 1185) tại kinh đô Heian-kyo (Kyoto), khai sinh chữ viết Kana và tiểu thuyết Truyện Genji.</p>
+            <p>Giai đoạn 794 - 1185 tại kinh đô Heian-kyo (Kyoto), nơi hình thành chữ Kana và văn học cung đình tiêu biểu như Truyện Genji.</p>
             <p class="activity-highlight">Ấn vào để xem Bối cảnh lịch sử & Thành tựu văn hóa thời Heian →</p>
           </div>
         </a>

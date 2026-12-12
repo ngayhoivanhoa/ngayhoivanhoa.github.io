@@ -5,40 +5,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Trang chủ - Ngày Hội Văn Hóa</title>
-  <link rel="stylesheet" href="static/css/style.css" />
-  <script src="static/js/main.js" defer></script>
+  <link rel="stylesheet" href="static/css/shared.css" />
+  <link rel="stylesheet" href="static/css/home.css" />
   <script src="static/js/layout.js" defer></script>
 </head>
 
 <body>
   <header></header>
-  <section class="page-banner">
+  <section class="banner">
     <h1>NGÀY HỘI GIAO LƯU VĂN HÓA VIỆT NAM & CÁC NƯỚC Á ĐÔNG</h1>
-    <p> Hành trình khám phá tinh hoa Ẩm thực, Du lịch, Lịch sử và Văn hóa của Việt Nam
-      <br>cùng 3 quốc gia Trung Quốc, Hàn Quốc và Nhật Bản!
+    <p> Giới thiệu Ẩm thực, Du lịch, Lịch sử và Văn hóa của Việt Nam
+      <br>cùng Trung Quốc, Hàn Quốc và Nhật Bản.
     </p>
     <div class="banner-buttons">
       <a href="#explore" class="btn-scroll">Khám phá các quốc gia ↓</a>
-      <a href="/signup" class="btn-outline">Đăng ký tham gia ngay</a>
+      <a href="signup" class="btn-outline">Đăng ký tham gia ngay</a>
     </div>
   </section>
   <main class="container-wide">
     <section class="section-card">
       <div class="category-header">
         <span class="category-tag">Quốc gia đăng cai</span>
-        <h2 class="section-title">Không Gian Truyền Thống Việt Nam</h2>
+        <h2 class="section-title">Không Gian Văn Hóa Việt Nam</h2>
       </div>
-      <p class="section-desc">Khu vực triển lãm trung tâm giới thiệu trọn vẹn tinh hoa Ẩm thực (Phở, Bánh Chưng, Bánh
-        mì), Du lịch (Vịnh Hạ Long, Phố cổ Hội An, Hang Sơn Đoòng) và Lịch sử - Văn hóa (Lịch sử giữ nước, Nhạc Dân ca,
-        Thơ ca Cách Mạng).</p>
+      <p class="section-desc">Khu vực triển lãm giới thiệu Phở, Bánh Chưng, Bánh mì, Vịnh Hạ Long, Phố cổ Hội An,
+        Hang Sơn Đoòng, lịch sử giữ nước, Nhạc dân ca và Thơ ca Cách mạng.</p>
       <div class="detail-list">
-        <a href="/vietnam" class="detail-item clickable-item">
+        <a href="vietnam" class="detail-item clickable-item">
           <img src="media/vietnam/vietnam.jpg" alt="Việt Nam" />
           <div class="detail-content">
-            <h3>Việt Nam - Hào Khí Ngàn Năm & Vẻ Đẹp Bất Tận</h3>
-            <p>Khám phá không gian văn hóa Việt Nam từ hương vị Phở truyền thống, kỳ quan thiên nhiên Vịnh Hạ Long - Sơn
-              Đoòng đến những làn điệu Dân ca và Thơ ca Cách Mạng hào hùng.</p>
-            <p class="activity-highlight">Ấn vào đây để mở trang Việt Nam (Ẩm thực, Du lịch, Lịch sử & Văn hóa) →</p>
+            <h3>Việt Nam - Văn Hóa và Quá Khứ Dân Tộc</h3>
+            <p>Tìm hiểu Phở, Bánh Chưng, Hạ Long, Hội An, Sơn Đoòng, Nhạc dân ca và Thơ ca Cách mạng của Việt Nam.</p>
+            <p class="activity-highlight">Xem các nội dung về Việt Nam (Ẩm thực, Du lịch, Lịch sử & Văn hóa) →</p>
           </div>
         </a>
       </div>
@@ -54,7 +52,7 @@
         <strong>Lịch sử & Văn hóa</strong>.
       </p>
       <div class="card-grid">
-        <a href="/china" class="info-card">
+        <a href="china" class="info-card">
           <img src="media/china/trungquoc.jpg" alt="Trung Quốc" />
           <div class="info-card-body">
             <h3>1. Trung Quốc</h3>
@@ -63,7 +61,7 @@
             <span class="card-link">Khám phá 3 mục của Trung Quốc →</span>
           </div>
         </a>
-        <a href="/korea" class="info-card">
+        <a href="korea" class="info-card">
           <img src="media/korea/hanquoc.jpg" alt="Hàn Quốc" />
           <div class="info-card-body">
             <h3>2. Hàn Quốc</h3>
@@ -72,7 +70,7 @@
             <span class="card-link">Khám phá 3 mục của Hàn Quốc →</span>
           </div>
         </a>
-        <a href="/japan" class="info-card">
+        <a href="japan" class="info-card">
           <img src="media/japan/nhatban.jpg" alt="Nhật Bản" />
           <div class="info-card-body">
             <h3>3. Nhật Bản</h3>
@@ -91,11 +89,11 @@
       <div class="list-grid">
         <div class="list-box">
           <h3>Thành viên Ban Tổ Chức</h3>
-          <ul class="custom-ul">
-            <li><strong>Phú Lộc, Hoàng Long:</strong> Phụ trách nội dung Việt Nam & Trang chủ</li>
-            <li><strong>Khánh Duy, Minh Khoa:</strong> Phụ trách chuyên mục Trung Quốc</li>
-            <li><strong>Tiến Lộc, Đức Nguyên:</strong> Phụ trách chuyên mục Hàn Quốc</li>
-            <li><strong>Anh Huy, Bảo Nghi:</strong> Phụ trách chuyên mục Nhật Bản & Form đăng ký</li>
+          <ul class="custom-ul team-list">
+            <li><strong>Phú Lộc, Hoàng Long</strong><span>Việt Nam & Trang chủ</span></li>
+            <li><strong>Khánh Duy, Minh Khoa</strong><span>Chuyên mục Trung Quốc</span></li>
+            <li><strong>Tiến Lộc, Đức Nguyên</strong><span>Chuyên mục Hàn Quốc</span></li>
+            <li><strong>Anh Huy, Bảo Nghi</strong><span>Nhật Bản & Form đăng ký</span></li>
           </ul>
         </div>
         <div class="list-box">
@@ -103,7 +101,7 @@
           <ol class="custom-ol">
             <li>Xem thông tin văn hóa của <a href="#explore">các quốc gia tại lễ hội</a>.</li>
             <li>Ấn vào từng món ăn, điểm du lịch hoặc văn hóa để đọc bài viết chi tiết.</li>
-            <li>Truy cập vào trang <a href="/signup">Biểu mẫu đăng ký trực tuyến</a>.</li>
+            <li>Truy cập vào trang <a href="signup">Biểu mẫu đăng ký trực tuyến</a>.</li>
             <li>Điền thông tin cá nhân, chọn khung giờ và nhận thẻ tham dự tại cổng chào.</li>
           </ol>
         </div>
@@ -139,21 +137,21 @@
               <td>09:30 - 11:30</td>
               <td>Trung Quốc</td>
               <td>Viết Thư pháp, triển lãm Tứ Linh & Thưởng thức Dimsum, Vịt quay Bắc Kinh</td>
-              <td>Khu gian hàng A</td>
+              <td class="location-cell">Khu gian hàng A</td>
               <td><span class="badge-success">Đang nhận đăng ký</span></td>
             </tr>
             <tr>
               <td>13:30 - 16:30</td>
               <td>Hàn Quốc</td>
               <td>Biểu diễn Võ Taekwondo, giao lưu Phim ảnh & Làm Kimchi, Kimbap, Bibimbap</td>
-              <td>Khu gian hàng B</td>
+              <td class="location-cell">Khu gian hàng B</td>
               <td><span class="badge-success">Đang nhận đăng ký</span></td>
             </tr>
             <tr>
               <td>18:00 - 21:00</td>
               <td>Nhật Bản</td>
               <td>Nghi thức Trà Đạo, trưng bày văn hóa Samurai & Ẩm thực Sushi, Ramen, Mochi</td>
-              <td>Khu gian hàng C</td>
+              <td class="location-cell">Khu gian hàng C</td>
               <td><span class="badge-success">Đang nhận đăng ký</span></td>
             </tr>
           </tbody>

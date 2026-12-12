@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuyển Trang - Ngày Hội Văn Hóa</title>
+</head>
+<body>
+  <script>
+    const knownPages = ["index", "vietnam", "china", "korea", "japan", "signup", "success", "explore"];
+    const pathname = window.location.pathname;
+    const segments = pathname.split("/").filter(Boolean);
+    const route = segments.pop() || "index";
+
+    if (knownPages.includes(route)) {
+      const base = pathname.endsWith("/") ? pathname : pathname.slice(0, pathname.length - route.length);
+      const target = `${window.location.origin}${base}${route === "index" ? "index.html" : route + ".html"}${window.location.search}${window.location.hash}`;
+      window.location.replace(target);
+    } else {
+      const base = pathname.slice(0, pathname.lastIndexOf("/") + 1);
+      window.location.replace(`${window.location.origin}${base}index.html`);
+    }
+  </script>
+</body>
+</html>

@@ -5,8 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Trung Quốc - Ngày Hội Văn Hóa</title>
-  <link rel="stylesheet" href="static/css/style.css" />
-  <script src="static/js/main.js" defer></script>
+  <link rel="stylesheet" href="static/css/shared.css" />
+  <link rel="stylesheet" href="static/css/countries.css" />
+  <script src="static/js/tabs.js" defer></script>
   <script src="static/js/layout.js" defer></script>
 </head>
 
@@ -17,9 +18,9 @@
   </section>
   <main class="container-wide">
     <div class="tab-menu">
-      <button class="tab-btn active" onclick="select('cuisine', this)">1. Ẩm thực</button>
-      <button class="tab-btn" onclick="select('tourism', this)">2. Du lịch</button>
-      <button class="tab-btn" onclick="select('culture', this)">3. Lịch sử và Văn hóa</button>
+      <button class="tab-btn active" data-tab="cuisine">1. Ẩm thực</button>
+      <button class="tab-btn" data-tab="tourism">2. Du lịch</button>
+      <button class="tab-btn" data-tab="culture">3. Lịch sử và Văn hóa</button>
     </div>
     <section id="cuisine" class="section-card tab-box active">
       <div class="category-header">
@@ -31,7 +32,7 @@
           <img src="media/china/dimsum.jpg" alt="Dimsum" />
           <div class="detail-content">
             <h3>1. Dimsum (Điểm Sấm)</h3>
-            <p>Nghệ thuật ẩm thực Quảng Đông với hàng chục món bánh nhỏ xinhnhư há cảo, xíu mại, bánh bao hấp trong xửng
+            <p>Những món dimsum Quảng Đông như há cảo, xíu mại và bánh bao hấp trong xửng
               tre nóng hổi.</p>
             <p class="activity-highlight">Ấn vào để xem Nguồn gốc, Hương vị & Cách làm Dimsum →</p>
           </div>

@@ -5,8 +5,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Việt Nam - Ngày Hội Văn Hóa</title>
-  <link rel="stylesheet" href="static/css/style.css" />
-  <script src="static/js/main.js" defer></script>
+  <link rel="stylesheet" href="static/css/shared.css" />
+  <link rel="stylesheet" href="static/css/countries.css" />
+  <script src="static/js/tabs.js" defer></script>
   <script src="static/js/layout.js" defer></script>
 </head>
 
@@ -17,9 +18,9 @@
   </section>
   <main class="container-wide">
     <div class="tab-menu">
-      <button class="tab-btn active" onclick="select('cuisine', this)">1. Ẩm thực</button>
-      <button class="tab-btn" onclick="select('tourism', this)">2. Du lịch</button>
-      <button class="tab-btn" onclick="select('culture', this)">3. Lịch sử và Văn hóa</button>
+      <button class="tab-btn active" data-tab="cuisine">1. Ẩm thực</button>
+      <button class="tab-btn" data-tab="tourism">2. Du lịch</button>
+      <button class="tab-btn" data-tab="culture">3. Lịch sử và Văn hóa</button>
     </div>
     <section id="cuisine" class="section-card tab-box active">
       <div class="category-header">
@@ -31,7 +32,7 @@
           <img src="media/vietnam/pho.jpg" alt="Phở Việt Nam" />
           <div class="detail-content">
             <h3>1. Phở Truyền Thống</h3>
-            <p>Đại diện tinh hoa ẩm thực Việt Nam với nước dùng xương ninh trong vắt, thơm lừng hương thảo mộc và bánh
+            <p>Món ăn nổi tiếng của Việt Nam với nước dùng xương ninh trong vắt, hương thảo mộc và bánh
               phở mềm dai.</p>
             <p class="activity-highlight">Ấn vào để xem Nguồn gốc, Hương vị & Cách nấu Phở →</p>
           </div>
@@ -101,7 +102,7 @@
           <img src="media/vietnam/lsvn.jpg" alt="Lịch sử giữ nước" />
           <div class="detail-content">
             <h3>1. Lịch Sử Giữ Nước Của Dân Tộc</h3>
-            <p>Trang sử hào hùng suốt hơn 4.000 năm từ chiến thắng Bạch Đằng, Chi Lăng, Đống Đa đến Điện Biên Phủ và Đại
+            <p>Quá trình giữ nước qua các thời kỳ, từ chiến thắng Bạch Đằng, Chi Lăng, Đống Đa đến Điện Biên Phủ và Đại
               thắng mùa Xuân 1975.</p>
             <p class="activity-highlight">Ấn vào để xem Các mốc son lịch sử & Truyền thống yêu nước →</p>
           </div>
@@ -119,7 +120,7 @@
           <img src="media/vietnam/tho.jpg" alt="Thơ ca Cách Mạng" />
           <div class="detail-content">
             <h3>3. Thơ Ca Cách Mạng Việt Nam</h3>
-            <p>Dòng văn học hào sảng đồng hành cùng dân tộc trong hai cuộc kháng chiến với những vần thơ bất hủ của Hồ
+            <p>Văn học cách mạng gắn với hai cuộc kháng chiến và các tác phẩm nổi tiếng của Hồ
               Chí Minh, Tố Hữu, Chính Hữu, Phạm Tiến Duật.
             </p>
             <p class="activity-highlight">Ấn vào để xem Bối cảnh ra đời, Tác phẩm tiêu biểu & Ý nghĩa →</p>

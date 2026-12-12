@@ -5,8 +5,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Đăng Ký - Ngày Hội Văn Hóa</title>
-  <link rel="stylesheet" href="static/css/style.css" />
+  <link rel="stylesheet" href="static/css/shared.css" />
+  <link rel="stylesheet" href="static/css/signup.css" />
   <script src="static/js/layout.js" defer></script>
+  <script src="static/js/signup.js" defer></script>
 </head>
 
 <body>
@@ -21,19 +23,29 @@
     <div class="form-wrapper">
       <h2>Biểu Mẫu Đăng Ký Trực Tuyến Ngày Hội Văn Hóa</h2>
       <p class="form-note">Vui lòng điền đầy đủ thông tin bên dưới cho Ban Tổ Chức sắp xếp thẻ tham dự cho bạn</p>
-      <form action="#" method="post">
+      <form id="signup-form" action="success" method="get">
         <div class="form-group">
           <label for="ho_ten">1. Họ và tên người tham gia (*):</label>
           <input type="text" id="ho_ten" name="ho_ten" placeholder="Nhập họ và tên của bạn..." required />
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label for="lop_donvi">Lớp:</label>
-            <input type="text" id="lop_donvi" name="lop_donvi" placeholder="VD: 12CTIN" />
+            <label for="tuoi">Độ tuổi (*) :</label>
+            <input type="number" id="tuoi" name="tuoi" min="1" max="120" placeholder="Nhập độ tuổi của bạn..." required />
           </div>
           <div class="form-group">
             <label for="so_dien_thoai">Số điện thoại (*):</label>
-            <input type="text" id="so_dien_thoai" name="so_dien_thoai" placeholder="VD: 0123456789" required />
+            <input type="text" id="so_dien_thoai" name="so_dien_thoai" placeholder="0123456789" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="example@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label for="don_vi">Trường hoặc đơn vị:</label>
+            <input type="text" id="don_vi" name="don_vi" placeholder="Trường THPT Gia Định" />
           </div>
         </div>
         <div class="form-group">
@@ -60,16 +72,30 @@
             <option value="ca_ngay">Tham gia cả ngày (07:30 - 21:00)</option>
           </select>
         </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="quoc_gia">Quốc gia hoặc khu vực bạn muốn khám phá (*):</label>
+            <select id="quoc_gia" name="quoc_gia" required>
+              <option value="">-- Chọn khu vực --</option>
+              <option value="viet_nam">Việt Nam</option>
+              <option value="trung_quoc">Trung Quốc</option>
+              <option value="han_quoc">Hàn Quốc</option>
+              <option value="nhat_ban">Nhật Bản</option>
+              <option value="tat_ca">Mong muốn tham gia cả 4 khu vực</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="so_nguoi">Tổng số người tham gia (*):</label>
+            <input type="number" id="so_nguoi" name="so_nguoi" min="1" max="20" value="1" required />
+          </div>
+        </div>
         <div class="form-group">
           <label>4. Các hoạt động bạn muốn đăng ký trải nghiệm (Có thể chọn nhiều):</label>
+          <p class="activity-error" id="activity-error" role="alert"></p>
           <div class="checkbox-group">
             <label class="option-item">
-              <input type="checkbox" name="hoat_dong" value="am_thuc" checked />Thưởng thức & Làm thử ẩm thực truyền
+              <input type="checkbox" name="hoat_dong" value="am_thuc" />Thưởng thức & Làm thử ẩm thực truyền
               thống
-            </label>
-            <label class="option-item">
-              <input type="checkbox" name="hoat_dong" value="trang_phuc" />Mặc thử trang phục truyền thống Việt Nam &
-              các nước
             </label>
             <label class="option-item">
               <input type="checkbox" name="hoat_dong" value="lich_su" />Tham quan khu trưng bày lịch sử - du lịch
@@ -82,7 +108,13 @@
         <div class="form-group">
           <label for="loi_nhan">5. Câu hỏi hoặc yêu cầu đặc biệt gửi tới Ban Tổ Chức:</label>
           <textarea id="loi_nhan" name="loi_nhan" rows="4"
-            placeholder="Bạn có dị ứng thực phẩm nào không, hoặc có mong muốn gì đặc biệt khi tham gia ngày hội?..."></textarea>
+            placeholder="Bạn có dị ứng thực phẩm, yêu cầu hỗ trợ đặc biệt hoặc mong muốn trải nghiệm nào tại ngày hội?..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="option-item">
+            <input type="checkbox" name="dong_y" required />
+            Tôi đồng ý cho Ban Tổ Chức sử dụng thông tin đăng ký để sắp xếp và liên hệ về Ngày Hội.
+          </label>
         </div>
         <div class="button-group">
           <button type="submit" class="btn-submit">Gửi Đăng Ký Tham Gia</button>

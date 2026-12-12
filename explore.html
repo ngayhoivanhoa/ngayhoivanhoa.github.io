@@ -4,44 +4,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ngày Hội Văn Hóa - Khám Phá</title>
-  <link rel="stylesheet" href="static/css/style.css" />
+  <title>Khám Phá - Ngày Hội Văn Hóa</title>
+  <link rel="stylesheet" href="static/css/shared.css" />
+  <link rel="stylesheet" href="static/css/explore.css" />
   <script src="static/js/layout.js" defer></script>
+  <script src="static/data/vietnam.js" defer></script>
+  <script src="static/data/china.js" defer></script>
+  <script src="static/data/korea.js" defer></script>
+  <script src="static/data/japan.js" defer></script>
+  <script src="static/js/explore.js" defer></script>
 </head>
 
 <body>
   <header></header>
   <section class="page-banner">
-    <h1 id="tieu_de_banner">THÔNG TIN CHI TIẾT CHUYÊN MỤC</h1>
-    <p id="mo_ta_banner">Tìm hiểu sâu về nguồn gốc, đặc trưng và giá trị văn hóa tại lễ hội!</p>
+    <h1 id="banner_title">THÔNG TIN CHI TIẾT CHUYÊN MỤC</h1>
+    <p id="banner_description">Tìm hiểu sâu về nguồn gốc, đặc trưng và giá trị văn hóa tại lễ hội!</p>
   </section>
   <main class="container-wide">
     <div class="back-bar">
-      <a href="/" id="nut_quay_lai" class="btn-scroll">← Quay lại trang quốc gia</a>
+      <a href="/" id="back_link" class="btn-scroll">← Quay lại trang quốc gia</a>
       <a href="signup" class="btn-scroll">Đăng ký trải nghiệm mục này →</a>
     </div>
     <section class="section-card">
       <div class="category-header">
-        <span class="category-tag" id="nhan_quoc_gia">Quốc gia</span>
-        <h2 class="section-title" id="ten_chinh">Tên mục chi tiết</h2>
+        <span class="category-tag" id="country_label">Quốc gia</span>
+        <h2 class="section-title" id="main_title">Tên mục chi tiết</h2>
       </div>
-      <img id="hinh_anh_chinh" class="article-banner-img" src="media/banner.jpg" alt="Hình minh họa" />
-      <div class="article-intro" id="mo_ta_tong_quan"></div>
+      <img id="main_image" class="article-banner-img" src="media/banner.jpg" alt="Hình minh họa" />
+      <div class="article-intro" id="overview"></div>
       <div class="article-grid">
         <div class="article-box">
-          <h3 id="tieu_de_1">1. Nguồn gốc & Lịch sử</h3>
-          <div id="noi_dung_1"></div>
+          <h3 id="title_1">1. Nguồn gốc & Lịch sử</h3>
+          <div id="content_1"></div>
         </div>
         <div class="article-box">
-          <h3 id="tieu_de_2">2. Đặc điểm nổi bật</h3>
-          <div id="noi_dung_2"></div>
+          <h3 id="title_2">2. Đặc điểm nổi bật</h3>
+          <div id="content_2"></div>
         </div>
         <div class="article-box">
-          <h3 id="tieu_de_3">3. Cách làm / Giá trị trải nghiệm</h3>
-          <div id="noi_dung_3"></div>
+          <h3 id="title_3">3. Cách làm / Giá trị trải nghiệm</h3>
+          <div id="content_3"></div>
         </div>
       </div>
-      <p class="activity-highlight" id="hoat_dong_le_hoi"></p>
+      <p class="activity-highlight" id="festival_activity"></p>
     </section>
     <div class="cta-banner">
       <h3>Bạn muốn trực tiếp trải nghiệm hoạt động này tại Ngày Hội?</h3>
@@ -51,32 +57,6 @@
     </div>
   </main>
   <footer></footer>
-  <script>
-    async function hienThiChiTiet() {
-      const response = await fetch("content/data.json");
-      const data = await response.json();
-      var args = new URLSearchParams(window.location.search);
-      var item = args.get("item");
-      var content = data[item] || data["lich_su_giu_nuoc"];
-      document.getElementById("tieu_de_banner").textContent = content.ten.toUpperCase();
-      document.getElementById("mo_ta_banner").textContent = "Chuyên mục: " + content.quoc_gia;
-      document.getElementById("nhan_quoc_gia").textContent = content.quoc_gia;
-      document.getElementById("ten_chinh").textContent = content.ten;
-      document.getElementById("hinh_anh_chinh").src = content.hinh;
-      document.getElementById("hinh_anh_chinh").alt = content.ten;
-      document.getElementById("mo_ta_tong_quan").innerHTML = content.tong_quan;
-      document.getElementById("tieu_de_1").textContent = content.muc_1;
-      document.getElementById("noi_dung_1").innerHTML = content.nd_1;
-      document.getElementById("tieu_de_2").textContent = content.muc_2;
-      document.getElementById("noi_dung_2").innerHTML = content.nd_2;
-      document.getElementById("tieu_de_3").textContent = content.muc_3;
-      document.getElementById("noi_dung_3").innerHTML = content.nd_3;
-      document.getElementById("hoat_dong_le_hoi").textContent = content.le_hoi;
-      var nut_quay_lai = document.getElementById("nut_quay_lai");
-      nut_quay_lai.href = content.trang_quay_lai;
-    }
-    hienThiChiTiet();
-  </script>
 </body>
 
 </html>
