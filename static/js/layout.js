@@ -1,6 +1,6 @@
 (function () {
   const navItems = [
-    ["", "Trang chủ"],
+    ["index", "Trang chủ"],
     ["vietnam", "Việt Nam"],
     ["china", "Trung Quốc"],
     ["korea", "Hàn Quốc"],
