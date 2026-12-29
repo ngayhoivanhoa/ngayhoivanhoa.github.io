@@ -69,10 +69,27 @@
       .replace(/^\/+/, "")
       .replace(/\.html$/, "");
     document.querySelectorAll(".navbar a").forEach((link) => {
-      const target = link.getAttribute("href");
-      link.classList.toggle("active",
-        target === backPage ||
-        target === `${backPage}.html`);
+      let targetPage = "";
+      try {
+        const targetUrl = new URL(link.href, window.location.href);
+        const segment = targetUrl.pathname.replace(/\/+$/, "").split("/").pop() || "";
+        targetPage = segment.replace(/\.html$/, "").toLowerCase();
+      } catch (_) {
+        targetPage = (link.getAttribute("href") || "")
+          .replace(/\/+$/, "")
+          .split("/")
+          .pop()
+          .replace(/\.html$/, "")
+          .toLowerCase();
+      }
+
+      const isActive = targetPage === backPage.toLowerCase();
+      link.classList.toggle("active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
     });
   }
 

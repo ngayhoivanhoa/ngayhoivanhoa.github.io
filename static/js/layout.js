@@ -66,10 +66,12 @@
     const page = currentPage();
     const links = navItems.map(([file, label]) => {
       const classes = [];
-      if (file === page) classes.push("active");
+      const isActive = file === page;
+      if (isActive) classes.push("active");
       if (file === "signup") classes.push("nav-signup");
       const classAttribute = classes.length ? ` class="${classes.join(" ")}"` : "";
-      return `<li><a href="${pageUrl(file)}"${classAttribute}>${label}</a></li>`;
+      const ariaCurrent = isActive ? ' aria-current="page"' : "";
+      return `<li><a href="${pageUrl(file)}"${classAttribute}${ariaCurrent}>${label}</a></li>`;
     }).join("");
 
     header.innerHTML = `
