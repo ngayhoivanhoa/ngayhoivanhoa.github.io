@@ -3,22 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chuyển Trang - Ngày Hội Văn Hóa</title>
+  <title>404 - Không tìm thấy trang | Ngày Hội Văn Hóa</title>
+  <link rel="stylesheet" href="/static/css/shared.css" />
+  <script src="/static/js/layout.js" defer></script>
+  <style>
+    .error-main {
+      width: 100%;
+      max-width: 820px;
+      margin: clamp(20px, 5vw, 48px) auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .error-card {
+      position: relative;
+      overflow: hidden;
+      background: var(--white);
+      border-radius: var(--radius);
+      border-top: 6px solid var(--primary-color);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      padding: clamp(32px, 7vw, 64px) clamp(20px, 5vw, 48px);
+    }
+
+    .error-code {
+      display: inline-grid;
+      place-items: center;
+      width: clamp(96px, 18vw, 126px);
+      height: clamp(96px, 18vw, 126px);
+      margin-bottom: 22px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      color: var(--accent-color);
+      font-size: clamp(42px, 9vw, 64px);
+      font-weight: 900;
+      line-height: 1;
+      box-shadow: 0 12px 28px rgba(139, 30, 36, 0.18);
+    }
+
+    .error-card h1 {
+      color: var(--primary-color);
+      font-size: clamp(24px, 5vw, 36px);
+      margin-bottom: 10px;
+    }
+
+    .error-card p {
+      max-width: 600px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: clamp(15px, 2vw, 17px);
+    }
+
+    .error-path {
+      display: inline-block;
+      max-width: 100%;
+      margin: 18px 0 26px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--bg-box);
+      color: var(--primary-dark);
+      font-family: monospace;
+      overflow-wrap: anywhere;
+    }
+
+    .error-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .error-actions .btn-outline {
+      background: var(--white);
+      color: var(--primary-color) !important;
+      border-color: var(--primary-color);
+    }
+
+    .error-actions .btn-outline:hover {
+      background: var(--primary-color);
+      color: var(--white) !important;
+    }
+
+    @media (max-width: 640px) {
+      .error-actions a {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 <body>
-  <script>
-    const knownPages = ["index", "vietnam", "china", "korea", "japan", "signup", "success", "explore"];
-    const pathname = window.location.pathname;
-    const segments = pathname.split("/").filter(Boolean);
-    const route = segments.pop() || "index";
+  <header></header>
 
-    if (knownPages.includes(route)) {
-      const base = pathname.endsWith("/") ? pathname : pathname.slice(0, pathname.length - route.length);
-      const target = `${window.location.origin}${base}${route === "index" ? "index.html" : route + ".html"}${window.location.search}${window.location.hash}`;
-      window.location.replace(target);
-    } else {
-      const base = pathname.slice(0, pathname.lastIndexOf("/") + 1);
-      window.location.replace(`${window.location.origin}${base}index.html`);
+  <main class="error-main">
+    <section class="error-card" aria-labelledby="error-title">
+      <div class="error-code" aria-hidden="true">404</div>
+      <h1 id="error-title">Không tìm thấy trang</h1>
+      <p>Liên kết có thể đã bị thay đổi, sai địa chỉ hoặc trang không còn tồn tại.</p>
+      <div class="error-path" id="error-path" aria-label="Đường dẫn không tìm thấy"></div>
+      <div class="error-actions">
+        <a class="btn-scroll" href="/">Về trang chủ</a>
+        <a class="btn-outline" href="/explore?item=pho">Khám phá nội dung</a>
+      </div>
+    </section>
+  </main>
+
+  <footer></footer>
+
+  <script>
+    const pathElement = document.getElementById("error-path");
+    if (pathElement) {
+      pathElement.textContent = window.location.pathname;
     }
   </script>
 </body>

@@ -1,7 +1,9 @@
 .article-banner-img {
   width: 100%;
-  height: clamp(220px, 42vw, 400px);
-  object-fit: cover;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  image-rendering: auto;
   border-radius: 10px;
   margin-bottom: 22px;
   border: 1px solid #eadcc9;

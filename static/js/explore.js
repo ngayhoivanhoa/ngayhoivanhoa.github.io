@@ -26,6 +26,8 @@
     if (image) {
       image.src = detail.image;
       image.alt = detail.title;
+      image.loading = "eager";
+      image.decoding = "async";
     }
 
     setHtml("overview", detail.overview);

@@ -14,7 +14,45 @@
       return fileName.replace(/\.html$/, "") || "";
     }
     const segments = window.location.pathname.split("/").filter(Boolean);
-    return segments.pop() || "";
+    if (segments.length === 0) return "index";
+    const route = (segments.pop() || "").replace(/\.html$/, "");
+    const knownPages = ["index", "vietnam", "china", "korea", "japan", "signup", "success", "explore"];
+    return knownPages.includes(route) ? route : "index";
+  }
+
+  function siteBase() {
+    const path = window.location.pathname;
+    const page = currentPage();
+    if (page === "index") {
+      const match = path.match(/^(.*\/)index(?:\.html)?$/);
+      if (match) return match[1];
+      return path.endsWith("/") ? path : "/";
+    }
+
+    const suffix = path.endsWith(`/${page}.html`)
+      ? `/${page}.html`
+      : path.endsWith(`/${page}`)
+        ? `/${page}`
+        : "";
+    return suffix ? path.slice(0, -suffix.length) + "/" : "/";
+  }
+
+  function pageUrl(page) {
+    if (window.location.protocol === "file:") {
+      return page === "index" ? "index.html" : `${page}.html`;
+    }
+    const base = siteBase();
+    return page === "index" ? base : `${base}${page}`;
+  }
+
+  function cleanAddressBar() {
+    if (window.location.protocol === "file:") return;
+
+    let cleanPath = window.location.pathname;
+    cleanPath = cleanPath.replace(/\/index(?:\.html)?$/, "/");
+    cleanPath = cleanPath.replace(/\.html$/, "");
+    if (cleanPath === window.location.pathname) return;
+    history.replaceState(null, "", `${cleanPath}${window.location.search}${window.location.hash}`);
   }
 
   function renderHeader() {
@@ -27,11 +65,11 @@
       if (file === page) classes.push("active");
       if (file === "signup") classes.push("nav-signup");
       const classAttribute = classes.length ? ` class="${classes.join(" ")}"` : "";
-      return `<li><a href="${file}"${classAttribute}>${label}</a></li>`;
+      return `<li><a href="${pageUrl(file)}"${classAttribute}>${label}</a></li>`;
     }).join("");
 
     header.innerHTML = `
-      <a class="logo" href="${window.location.protocol === "file:" ? "index.html" : "/"}" aria-label="Về trang chủ">NGÀY HỘI VĂN HÓA</a>
+      <a class="logo" href="${pageUrl("index")}" aria-label="Về trang chủ">NGÀY HỘI VĂN HÓA</a>
       <nav class="navbar"><ul>${links}</ul></nav>
     `;
 
@@ -57,15 +95,15 @@
       <div class="footer-content">
         <div class="footer-column">
           <h3>Điều hướng</h3>
-          <a href="/">Trang chủ</a>
-          <a href="signup">Đăng ký tham gia</a>
+            <a href="${pageUrl("index")}">Trang chủ</a>
+            <a href="${pageUrl("signup")}">Đăng ký tham gia</a>
         </div>
         <div class="footer-column">
           <h3>Quốc gia</h3>
-          <a href="vietnam">Việt Nam</a>
-          <a href="china">Trung Quốc</a>
-          <a href="korea">Hàn Quốc</a>
-          <a href="japan">Nhật Bản</a>
+            <a href="${pageUrl("vietnam")}">Việt Nam</a>
+            <a href="${pageUrl("china")}">Trung Quốc</a>
+            <a href="${pageUrl("korea")}">Hàn Quốc</a>
+            <a href="${pageUrl("japan")}">Nhật Bản</a>
         </div>
         <div class="footer-column">
           <h3>Tài nguyên</h3>
@@ -144,12 +182,24 @@
   });
 
   function normalizeLocalLinks() {
-    if (window.location.protocol !== "file:") return;
-
     document.querySelectorAll('a[href], form[action]').forEach((element) => {
       const attribute = element.tagName === "FORM" ? "action" : "href";
       const value = element.getAttribute(attribute);
       if (value && (value.startsWith("#") || value.includes("://") || value.startsWith("mailto:"))) return;
+
+      if (window.location.protocol !== "file:") {
+        if (value === "" || value === "/" || value === "index" || value === "index.html") {
+          element.setAttribute(attribute, pageUrl("index"));
+          return;
+        }
+        const [path, query] = value.split("?");
+        const cleanPath = path.replace(/\.html$/, "").replace(/^\/+/, "");
+        const knownPages = ["vietnam", "china", "korea", "japan", "signup", "success", "explore"];
+        if (knownPages.includes(cleanPath)) {
+          element.setAttribute(attribute, `${pageUrl(cleanPath)}${query ? `?${query}` : ""}`);
+        }
+        return;
+      }
 
       if (value === "" || value === "/" || value === "index") {
         element.setAttribute(attribute, "index.html");
@@ -167,5 +217,6 @@
   renderHeader();
   renderFooter();
   normalizeLocalLinks();
+  cleanAddressBar();
 
 })();

@@ -464,6 +464,14 @@ footer a:hover {
     gap: 6px;
   }
 
+  .navbar li {
+    width: calc((100% - 6px) / 2);
+  }
+
+  .navbar li:last-child {
+    width: 100%;
+  }
+
   .navbar a {
     width: 100%;
     text-align: center;
