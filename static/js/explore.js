@@ -9,13 +9,31 @@
     if (element) element.innerHTML = html;
   }
 
+  function redirectTo404() {
+    if (window.location.protocol === "file:") {
+      window.location.replace("404.html");
+      return;
+    }
+
+    const path = window.location.pathname
+      .replace(/\/+$/, "")
+      .replace(/\/[^/]*$/, "/");
+    window.location.replace(`${path}404.html`);
+  }
+
   function renderDetail() {
     const countryData = window.CountryData;
-    if (!countryData) return;
+    if (!countryData) {
+      redirectTo404();
+      return;
+    }
 
     const item = new URLSearchParams(window.location.search).get("item");
-    const detail = countryData[item] || Object.values(countryData)[0];
-    if (!detail) return;
+    const detail = item ? countryData[item] : undefined;
+    if (!detail) {
+      redirectTo404();
+      return;
+    }
 
     setText("banner_title", detail.title.toUpperCase());
     setText("banner_description", `Chuyên mục: ${detail.country}`);
