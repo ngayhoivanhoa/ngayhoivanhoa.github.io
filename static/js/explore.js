@@ -18,7 +18,7 @@
     const path = window.location.pathname
       .replace(/\/+$/, "")
       .replace(/\/[^/]*$/, "/");
-    window.location.replace(`${path}404.html`);
+    window.location.replace(`${path}404`);
   }
 
   function renderDetail() {

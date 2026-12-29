@@ -16,8 +16,8 @@
     const segments = window.location.pathname.split("/").filter(Boolean);
     if (segments.length === 0) return "index";
     const route = (segments.pop() || "").replace(/\.html$/, "");
-    const knownPages = ["index", "vietnam", "china", "korea", "japan", "signup", "success", "explore"];
-    return knownPages.includes(route) ? route : "index";
+    const knownPages = ["index", "vietnam", "china", "korea", "japan", "signup", "success", "explore", "404"];
+    return knownPages.includes(route) ? route : "404";
   }
 
   function siteBase() {
@@ -49,6 +49,10 @@
     if (window.location.protocol === "file:") return;
 
     let cleanPath = window.location.pathname;
+    if (document.querySelector(".error-card")) {
+      const base = cleanPath.replace(/\/[^/]*\/?$/, "/");
+      cleanPath = `${base}404`;
+    }
     cleanPath = cleanPath.replace(/\/index(?:\.html)?$/, "/");
     cleanPath = cleanPath.replace(/\.html$/, "");
     if (cleanPath === window.location.pathname) return;
@@ -194,7 +198,7 @@
         }
         const [path, query] = value.split("?");
         const cleanPath = path.replace(/\.html$/, "").replace(/^\/+/, "");
-        const knownPages = ["vietnam", "china", "korea", "japan", "signup", "success", "explore"];
+        const knownPages = ["vietnam", "china", "korea", "japan", "signup", "success", "explore", "404"];
         if (knownPages.includes(cleanPath)) {
           element.setAttribute(attribute, `${pageUrl(cleanPath)}${query ? `?${query}` : ""}`);
         }
@@ -207,7 +211,7 @@
       }
 
       const [path, query] = value.split("?");
-      const knownPages = ["vietnam", "china", "korea", "japan", "signup", "success", "explore"];
+      const knownPages = ["vietnam", "china", "korea", "japan", "signup", "success", "explore", "404"];
       if (knownPages.includes(path)) {
         element.setAttribute(attribute, `${path}.html${query ? `?${query}` : ""}`);
       }
